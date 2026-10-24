@@ -1,26 +1,84 @@
-# SG2: Face quality and alignment
+# SG02 Week 8 face quality and alignment
 
-This branch contains only `modules/sg2_face_quality/` as implementation code, plus shared
-repository documentation and housekeeping. 
+This folder is the separate evaluation copy requested for Week 8. It retains the supplied SG02 algorithm and adds reproducible experiments on the supplied student database, an offline evidence viewer, a live webcam/video demo, a measured backup, a three-process handoff check and an evaluation question guide.
 
-Read the [module guide](modules/sg2_face_quality/README.md) for its dependencies, configuration,
-schemas, standalone mocks and tests. Module paths are retained under `modules/`.
+## Start here
 
-The [complete integrated project](https://github.com/itx-hdr/G1-A1-Automatic-attendance-sys/tree/main) contains all five modules,
-Attendance Studio, integration tests and benchmark tools. Use `main` for
-cross-stage pipeline scripts that need other modules or the app.
+Double-click **OPEN_ALL.cmd** to open the result viewer, all three PDF guides, the folder and key source files in VS Code. The environment and pinned YuNet model are already installed on the prepared laptop.
 
-See the [branch and checkout guide](docs/GIT_BRANCHES.md), the shared
-[project record](PROJECT_RECORD.md), and the preserved
-[original interface instructions](docs/ORIGINAL_INTERFACE.md). Links to other
-modules in these documents open their source on `main`; raw test output and
-dataset links refer to local evidence excluded from GitHub.
+For a fresh GitHub checkout, first run **SETUP.cmd** and privately place the supplied photos under `datasets/Database/` as described in `datasets/README.md`. Then run **RUN_EVALUATION.cmd** to create the saved viewer data. Photos, generated results and the local Python environment are intentionally absent from GitHub. The recorded results below describe the prepared laptop run, not a test automatically executed by cloning this branch.
 
-Model weights, student galleries/photos/embeddings, attendance databases,
-videos, downloaded datasets, development runtimes and generated builds/output
-are excluded. Install dependencies and download permitted models following the
-module guide. The recorded classroom accuracy and pending Jetson validation
-limitations still apply.
+- **OPEN_EVALUATION.cmd** opens the saved photo/failure/comparison viewer without rerunning experiments.
+- **RUN_EVALUATION.cmd** creates a new timestamped experiment, runs tests and checks IPC. It can take a few minutes. Refresh any viewer already open after completion.
+- **RUN_TESTS.cmd** runs the 25 correctness checks and saves a log.
+- **RUN_IPC_DEMO.cmd** replays current saved inputs through three separate processes.
+- **LIVE_CAMERA.cmd** opens camera 0. Press Q or Escape to close. For another device, run `LIVE_CAMERA.cmd 1`.
+- **SETUP.cmd** reinstalls missing dependencies/model when needed. Internet is required for uncached downloads. It does not replace the prepared results.
 
-Module branches are separate snapshots. Review and integrate only the owned
-module path into `main` when updating the combined project.
+## What SG02 does
+
+SG01 original BGR frame plus original-coordinate boxes -> exact crops -> size/blur/exposure gates -> five landmarks -> approximate pose/reliability checks -> quality -> similarity alignment -> RGB image and normalized float32 CHW tensor for SG03.
+
+SG02 does not assign identities, track people or decide attendance. Rejected faces retain diagnostic reasons and have no normalized artifacts. The production package remains isolated under `modules/sg2_face_quality/`.
+
+## Current measured evidence
+
+| Check | Result on 24 October 2026 |
+|---|---|
+| Supplied database | 60 photos; 20 filename person labels; 3 views each |
+| Real demo detector | 60 face observations; no no-detection photos |
+| Standard quality profile | 16 accepted, 44 rejected |
+| Front / Left / Right | 15 / 1 / 0 accepted out of 20 each |
+| Severe controls | 20 each blur, dark, bright and small; all 80 expected reasons observed |
+| Parameter alternative | Blur cutoff 30 accepted 19, versus 16 at 80 |
+| Basic backup | Basic gates plus resize passed 53, without pose or alignment |
+| Correctness suite | 25 passed, no skips/errors/failures |
+| Separate processes | 60 frames; 16 accepted tensors and emitted warps verified |
+| Laptop camera | Index 0 captured 3 frames at 640 by 480 |
+
+Complete SG02 frame processing averaged 81.9 ms, median 76.8 ms and p95 115.1 ms in this one Windows CPU run with two OpenCV threads. It excludes SG01 detector and SG03 recognition. The experiment includes storage/validation overhead and is not a sustained multi-camera or Jetson FPS result.
+
+These are decisions and correctness checks, not classroom accuracy. Photos have no manual usability or pose-angle labels. The 80 controls derive from the same 20 front photos and are not an independent dataset. Pose uses generic five-point geometry and assumed intrinsics; it rejected two filename Front photos on pitch. Thresholds remain provisional.
+
+## Documents and folders
+
+- `documentation/SG02_Week8_Evaluation_Guide.pdf`: rubric mapping, SG02/supporting-subgroup checklist, seven-minute demo, code walkthrough, results and 72 technical questions with answers. Editable Markdown is beside it.
+- `documentation/SG02_Algorithms_Explained.pdf`: each algorithm, its purpose, how it works, selection rationale, code location and limitation; focused on SG02.
+- `documentation/SG02_Data_and_Readiness_Plan.pdf`: requested extra-data/video needs, collection protocol, four-day plan, GitHub and Jetson evidence gaps.
+- `documentation/DATA_AND_READINESS_GAPS.md`: editable data plan.
+- `documentation/GITHUB_AND_TEAM_HANDOFF.md`: actual team actions and unfilled meeting template.
+- SG06 target checks needed for this module are listed in `documentation/DATA_AND_READINESS_GAPS.md`; no other subgroup implementation is included in this branch update.
+- `interfaces/`: V1 schema copies and anonymous worked examples. Canonical schemas remain inside the module.
+- `evaluation/results/`: private run manifests, JSONL, CSV, immutable source snapshots, normalized artifacts, previews, logs and summaries.
+- `datasets/Database/`: the unchanged supplied student photos. No images are uploaded.
+- `SOURCE_PROVENANCE.json`: original source commit and file hashes. Historical PROJECT_RECORD.md entries remain distinct from current SG02 evidence.
+
+## Reproduce from PowerShell
+
+Run from this project folder:
+
+```powershell
+.\.venv\Scripts\python.exe evaluation\run_evaluation.py
+.\.venv\Scripts\python.exe scripts\verify.py
+.\.venv\Scripts\python.exe evaluation\ipc_demo.py
+.\.venv\Scripts\python.exe evaluation\live_demo.py --camera 0
+.\.venv\Scripts\python.exe evaluation\live_demo.py --video 'C:\path\classroom.mp4'
+```
+
+Saved evidence does not need a server. A localhost-only HTTP viewer can also be started with `.\.venv\Scripts\python.exe scripts\serve_results.py`, then opened at http://127.0.0.1:8768/. The Python environment is local to this laptop and must be recreated after moving the project to a different machine.
+
+Each rerun retains a separate result directory. Quotas apply per artifact session; accumulated evaluation runs require disk management. Do not remove an old run while inspecting its linked artifacts.
+
+## Interfaces and real integration status
+
+The adapter performs actual YuNet detection and emits the V1 SG01-compatible schema, but is not the team's SG01 module. SG02 performs actual processing. The downstream fixture validates tensors without implementing SG03 recognition. The 60-frame IPC replay uses archived artifacts and deterministic PUSH/PULL, not a sustained live-lease benchmark.
+
+Authenticated browser review confirmed the private shared repository and live board on 24 October 2026 at main commit 42da6149e46c3b6df822bf87c5d6d0ebc4431376. SG02 production files match that snapshot, and the neighboring V1 schemas match. The SG02 board card was Todo with no assignee when inspected; local evidence and remaining SG03/SG06 dependencies are documented in documentation/GITHUB_AND_TEAM_HANDOFF.md. That initial review made no remote changes. The user subsequently authorized publication of SG02 only to `sg2-face-quality`; the publication record is maintained in PROJECT_RECORD.md. Board assignments and statuses are separate team actions. The local snapshot is not evidence of individual student contributions or physical Jetson readiness.
+
+## Dependencies and provenance
+
+Prepared with Python 3.12.14, NumPy 2.2.6, opencv-python 4.12.0.88, pyzmq 27.1.0 and jsonschema 4.25.1. Root `requirements-lock.txt` records the resolved environment. The small pretrained March 2023 YuNet asset is checksum-verified by `model.py` and carries its packaged MIT notice. No model is trained here.
+
+Official references: [OpenCV YuNet tutorial](https://docs.opencv.org/4.12.0/d0/dd4/tutorial_dnn_face.html), [OpenCV pose computation](https://docs.opencv.org/4.12.0/d5/d1f/calib3d_solvePnP.html), [MediaPipe researched alternative](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker/python).
+
+The local database was supplied by the user; its recording permission and any wider distribution must be handled by the team. `.gitignore` excludes raw images, archives, tensors, generated evidence, runtime and model caches. Follow the shared team's reviewed branch/PR process before publishing source.

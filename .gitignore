@@ -51,3 +51,13 @@ credentials.json
 *.pyd
 *.whl
 
+
+# Week 8 local private evidence and caches
+datasets/Database/
+evaluation/results/
+evaluation/__pycache__/
+*.png
+*.log
+
+# Private read-only team snapshot and browser audit evidence
+reference/
