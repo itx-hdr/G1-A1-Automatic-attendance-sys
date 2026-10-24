@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "module": "SG1",
+  "stream_id": "example-stream",
+  "frame_id": 0,
+  "timestamp_ms": 0,
+  "frame": {
+    "path": "C:/shared/sg1/frame-000.npy",
+    "format": "npy",
+    "dtype": "uint8",
+    "color_space": "BGR",
+    "width": 960,
+    "height": 1280,
+    "expires_at_unix_ms": null
+  },
+  "faces": [
+    {
+      "bbox": [
+        356.6236165364583,
+        462.9019368489583,
+        177.33449300130206,
+        237.5809936523438
+      ],
+      "confidence": 0.9454145431518555
+    }
+  ],
+  "detector": {
+    "name": "yunet",
+    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "score_threshold": 0.7
+  },
+  "inference_ms": 297.08329995628446
+}

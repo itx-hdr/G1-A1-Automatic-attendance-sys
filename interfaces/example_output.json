@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "module": "SG2",
+  "stream_id": "example-stream",
+  "frame_id": 0,
+  "timestamp_ms": 0,
+  "source_frame": {
+    "path": "C:/shared/sg1/frame-000.npy",
+    "format": "npy",
+    "dtype": "uint8",
+    "color_space": "BGR",
+    "width": 960,
+    "height": 1280,
+    "expires_at_unix_ms": null
+  },
+  "input_status": "ok",
+  "input_gap": 0,
+  "processor": {
+    "mode": "quality",
+    "landmark_model": "yunet5",
+    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+  },
+  "normalization": {
+    "size": 112,
+    "color_space": "RGB",
+    "layout": "CHW",
+    "dtype": "float32",
+    "mean": [
+      127.5,
+      127.5,
+      127.5
+    ],
+    "std": [
+      127.5,
+      127.5,
+      127.5
+    ],
+    "formula": "(RGB_pixel-mean)/std"
+  },
+  "faces": [
+    {
+      "face_index": 0,
+      "bbox": [
+        356.6236165364583,
+        462.9019368489583,
+        177.33449300130206,
+        237.5809936523438
+      ],
+      "roi_bbox": [
+        356,
+        462,
+        178,
+        239
+      ],
+      "detection_confidence": 0.9454145431518555,
+      "quality": 0.7966741171402023,
+      "accepted": true,
+      "rejection_reasons": [],
+      "metrics": {
+        "blur_variance": 160.28852225693532,
+        "mean_intensity": 85.45214141319167,
+        "dark_fraction": 0.10399134972497767,
+        "bright_fraction": 0.000846222556532368,
+        "width": 178,
+        "height": 239
+      },
+      "score_components": {
+        "blur": 0.7309549057156566,
+        "illumination": 0.6702128738289543,
+        "pose": 0.932101584082663,
+        "size": 1.0
+      },
+      "pose": {
+        "pitch_deg": 20.484644394840615,
+        "yaw_deg": -5.515584066950349,
+        "roll_deg": 1.5181268969087398,
+        "reprojection_error_ratio": 0.02505703147343849,
+        "intrinsics_source": "assumed",
+        "method": "generic_5point_sqpnp"
+      },
+      "landmarks": [
+        [
+          412.1951567837384,
+          542.0535416603088
+        ],
+        [
+          487.072589124097,
+          546.0902125835419
+        ],
+        [
+          451.2058237307241,
+          591.4223794937134
+        ],
+        [
+          414.01894815995604,
+          625.4524664878845
+        ],
+        [
+          479.3815317832276,
+          628.2865850925446
+        ]
+      ],
+      "alignment": {
+        "matrix": [
+          [
+            0.475836835984302,
+            0.022245393013586082,
+            -170.56793095528963
+          ],
+          [
+            -0.022245393013586082,
+            0.47583683598430204,
+            -197.27097965042555
+          ]
+        ],
+        "rms_error_px": 1.5988551168549625,
+        "template": "arcface_5point_scaled112"
+      },
+      "aligned_face": {
+        "path": "C:/shared/sg2/face-000-aligned_face.npy",
+        "format": "npy",
+        "dtype": "uint8",
+        "shape": [
+          112,
+          112,
+          3
+        ],
+        "layout": "HWC",
+        "color_space": "RGB",
+        "expires_at_unix_ms": null
+      },
+      "tensor": {
+        "path": "C:/shared/sg2/face-000-tensor.npy",
+        "format": "npy",
+        "dtype": "float32",
+        "shape": [
+          3,
+          112,
+          112
+        ],
+        "layout": "CHW",
+        "color_space": "RGB",
+        "expires_at_unix_ms": null
+      }
+    }
+  ],
+  "processing_ms": 115.0976000353694
+}
