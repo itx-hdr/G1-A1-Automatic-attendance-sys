@@ -167,3 +167,30 @@ The reviewed snapshot and provenance are in reference/team_repository_snapshot. 
 - Researched MediaPipe alternative: https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker/python
 
 The initial review was read only. Only SG02 source, guides and aggregate results were subsequently published.
+
+
+## Camera recovery extension - 24 October 2026
+
+Open `OPEN_CAMERA_RECOVERY.cmd` for the latest before/after classroom evidence. The Standard processor remains the baseline. The opt-in `classroom-recovery-v1` processor adds alignment before pose gating, contextual/enlarged/CLAHE/rotated landmark retries, bounded exposure gamma, original-pixel safeguards and clearly labeled rejected alignment previews. It also explicitly expands provisional yaw/pitch/roll limits to 60/50/85 degrees; this is not learned calibration or a claim of improved accuracy.
+
+On the same 180 frames and 6,449 original boxes, Standard accepted 1,364 and recovery accepts 2,340: 977 previous rejects pass and one previous accept fails the added geometry checks. All 2,340 accepted tensors and their warp/gamma transformations were verified. The complete current suite has 35 tests (the prior 25 plus 10 recovery checks), all passing. A separate 12-moment tiled-detector pilot has 477 hypotheses versus 427 baseline boxes, with 50 additional candidates and 17 additional candidates passing recovery; these are not labeled true positives and are not pooled with the paired quality counts.
+
+`documentation/SG02_Camera_Recovery_and_Alignment.pdf` and its Markdown explain all rejection reasons, the algorithms and why they are used, additional evaluation answers, experimental limits and data/team dependencies. Aggregate evidence is in `documentation/SG02_Recovery_Results.json` and `SG02_Recovery_Comparison.csv`. The original four PDF guides remain point-in-time Standard/video-baseline evidence; use this supplement for the new profile and current 35-test suite.
+
+Run `RUN_CAMERA_RECOVERY.cmd` to reproduce the paired experiment using the existing complete baseline and the same private video. The real SG02 CLI supports `--camera-recovery` for `serve`/`process`; `evaluation/live_demo.py` supports `--recovery` and optional `--tiled`. Default CLI behavior stays Standard. Tiled detection is a helper for SG01 coordination, not a replacement of another subgroup's implementation. The saved viewer opens no camera.
+
+Similarity alignment corrects roll, position and scale; moderate yaw/pitch are tolerated only if visible landmark geometry and pose checks pass. Hidden features, severe blur, clipping and faces under 32 native pixels are not reconstructed. Gamma is a recorded photometric step in addition to the geometric warp. Real SG03 recognition benefit, manual quality/detection labels, calibrated camera intrinsics, independent-session testing and actual Jetson latency remain pending.
+
+## Final dataset and matching check - 24 October 2026
+
+The fixed naming quota is retired at the user's request. The objective is correct enrolled identities with uncertainty left Unknown, measured by correct names, wrong names and coverage separately. The prototype is ready to demonstrate on the laptop; independent-session accuracy and physical Jetson readiness remain unmeasured.
+
+The original database has 60 photos / 20 identities. The user supplied 31 named development labels: 15 match original database names and 16 add enrollment identities, yielding a 36-identity expanded gallery. The remaining nine development observations are displayed as Unnamed 1-9. Later-frame Unnamed numbers are observation aliases, not cross-frame identity links. The user cannot name further evaluation faces; this limitation is recorded and no further labeling is required for this handoff.
+
+Three real models ran: MobileFaceNet, OpenCV SFace and ResNet50 W600K. MobileFaceNet/SFace compare seven preprocessing variants and two scoring rules; ResNet50 compares resize/similarity and two rules (32 settings per gallery). Original-photo leave-one-image-out best correct counts are 29/60, 51/60 and 56/60 respectively, with zero wrong names in those settings; three probes lacked alignment. Other views of the same enrolled person remain in the gallery, so this is not unseen-person accuracy. At fixed starting thresholds, the best original-gallery classroom settings correctly name 0/15, 6/15 and 5/15 enrolled people, respectively, with zero wrong assignments among the 31 named labels in those settings.
+
+Exploratory calibration selects ResNet50 similarity / centroid, threshold 0.20, margin 0.00 from 1,536 trials using the same development labels: 11/15 enrolled people correctly named, four enrolled people Unknown, 16 correctly rejected unenrolled people, zero observed wrong assignments among 31 named labels. Nine Unnamed observations are unscored; 12 emitted names do not mean 12 verified correct. The operating point is review-only and does not replace production defaults. A zero-error development selection is not a future false-match guarantee.
+
+The separate 42-observation later frame has no human identity labels. The expanded gallery emits at most 18 default-setting names or 28 exploratory calibrated candidates; correctness cannot be scored. These counts are not targets or verified attendance. All 46 correctness/regression tests pass. Model weights, recordings, photos, labels, embeddings and per-person predictions stay local.
+
+Open OPEN_CAMERA_RECOVERY.cmd for paired alignment/quality, OPEN_MATCHING_RESULTS.cmd for database comparison and OPEN_IDENTITY_REVIEW.cmd for the saved name review. Read SG02_Camera_Recovery_and_Alignment.pdf for current algorithms, results and evaluation answers. The four older guides remain point-in-time baseline documents. Anonymous details: SG02_Dataset_Check.json, SG02_Matching_Calibration.json and SG02_Matching_Comparison_Summary.json.

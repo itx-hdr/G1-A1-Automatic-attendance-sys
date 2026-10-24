@@ -1,0 +1,129 @@
+{
+  "status": "completed",
+  "version": "classroom-recovery-v1",
+  "run": "recovery-20261024-183529",
+  "baseline_run": "video-20261024-174801",
+  "date": "2026-10-24",
+  "source": {
+    "file": "CR28_busy_15min_29m06s_to_44m06s.mp4",
+    "sha256": "2de2ead8c4a3214816f60b6becfb94810bff9c0231dbbb0518d91fa7a1786b45",
+    "bytes": 359554820,
+    "width": 2560,
+    "height": 1440,
+    "nominal_fps": 25.0,
+    "container_frames": 22504,
+    "duration_seconds": 900.16
+  },
+  "paired_frames": 180,
+  "paired_face_observations": 6449,
+  "baseline_accepted": 1364,
+  "recovery_accepted": 2340,
+  "recovery_rejected": 4109,
+  "accepted_tensors_verified": 2340,
+  "transitions": {
+    "reject_to_accept": 977,
+    "accept_to_accept": 1363,
+    "reject_to_reject": 4108,
+    "accept_to_reject": 1
+  },
+  "original_reasons_on_newly_accepted_faces_overlapping": {
+    "pose_pitch": 142,
+    "pose_yaw": 659,
+    "landmarks_unavailable": 160,
+    "pose_unreliable": 1,
+    "underexposed": 16
+  },
+  "remaining_reasons_overlapping": {
+    "pose_yaw": 652,
+    "pose_unreliable": 426,
+    "too_small": 3066,
+    "underexposed": 27,
+    "pose_pitch": 42,
+    "alignment_unreliable": 7,
+    "landmarks_unavailable": 42
+  },
+  "landmark_methods": {
+    "reused_baseline_sg02_landmarks": 3042,
+    "roll_plus30": 84,
+    "enlarged_context": 137,
+    "not_attempted": 3069,
+    "roll_minus30": 6,
+    "native_context": 34,
+    "clahe_context": 35,
+    "all_retries_failed": 42
+  },
+  "accepted_with_gamma": 16,
+  "alignment_previews": 3331,
+  "config": {
+    "min_width": 32,
+    "min_height": 32,
+    "min_blur_variance": 80.0,
+    "target_blur_variance": 300.0,
+    "max_blur_side": 256,
+    "min_mean_intensity": 45.0,
+    "max_mean_intensity": 210.0,
+    "max_dark_fraction": 0.65,
+    "max_bright_fraction": 0.5,
+    "max_yaw_deg": 60.0,
+    "max_pitch_deg": 50.0,
+    "max_roll_deg": 85.0,
+    "max_pose_error_ratio": 0.12,
+    "min_quality": 0.45,
+    "landmark_score_threshold": 0.6,
+    "min_landmark_box_iou": 0.3,
+    "landmark_context": 0.35,
+    "max_landmark_side": 320,
+    "output_size": 112,
+    "max_alignment_error_px": 12.0,
+    "tensor_mean": [
+      127.5,
+      127.5,
+      127.5
+    ],
+    "tensor_std": [
+      127.5,
+      127.5,
+      127.5
+    ],
+    "camera_matrix": null
+  },
+  "quality_ms_per_face": {
+    "mean": 8.378661032969005,
+    "median": 8.52189993020147,
+    "p95": 21.343439980409975,
+    "min": 0.8221999742090702,
+    "max": 727.4366000201553
+  },
+  "quality_sum_ms_per_frame": {
+    "mean": 300.1888055645395,
+    "median": 283.0131999216974,
+    "p95": 484.27458021906193,
+    "min": 145.68750001490116,
+    "max": 956.4020000398159
+  },
+  "paired_timing_scope": "Reuses archived baseline landmarks where available; not comparable to full baseline inference or end-to-end FPS.",
+  "tiled_detector_pilot": {
+    "frames": 12,
+    "baseline_boxes": 427,
+    "tiled_boxes": 477,
+    "matched_boxes": 427,
+    "additional_candidates": 50,
+    "unmatched_baseline_boxes": 0,
+    "additional_candidates_accepted": 17,
+    "mean_detector_wall_ms": 2231.1135416772836,
+    "settings": "Full960 plus four 60%-axis overlapping tiles at max side1536; score0.7, NMS0.35, greedy IoU0.35 matching.",
+    "scope": "Additional hypotheses and geometric matching only; no ground-truth recall/precision; not pooled with paired SG02 counts."
+  },
+  "input_pixels_and_seeks_verified": true,
+  "wall_seconds": 295.52325990004465,
+  "limits": [
+    "One existing classroom session; exploratory camera profile developed after inspecting baseline failures.",
+    "No manual usability, detection, pose or identity labels; no recognition accuracy or improvement claim.",
+    "Yaw60/pitch50/roll85 are provisional tolerances, not learned calibration. No inferred camera intrinsics.",
+    "Similarity warp corrects roll, scale and position. It cannot undo 3D self-occlusion from yaw/pitch.",
+    "Gamma is bounded0.6..1.6 for recoverable exposure only. Native size, blur and clipping remain decisive.",
+    "Rejected aligned previews are diagnostic only; no accepted tensor is emitted for them.",
+    "V1 fields, RGB112, CHWfloat32 and normalization remain compatible; real SG03 impact is pending.",
+    "WindowsCPU, two OpenCVthreads; no Jetson, GPU, continuous live or attendance benchmark."
+  ]
+}

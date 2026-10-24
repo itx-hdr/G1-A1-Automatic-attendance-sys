@@ -1,0 +1,32 @@
+{
+  "status": "exploratory_calibration",
+  "source_run": "matching-20261024-193819",
+  "trials": 1536,
+  "selected_zero_observed_wrong_development_point": {
+    "model": "ResNet50",
+    "variant": "similarity",
+    "scoring": "centroid",
+    "threshold": 0.2,
+    "margin": 0.0,
+    "automatic_named_predictions": 12,
+    "distinct_automatic_names": 12,
+    "manually_scorable_evaluation_labels": 31,
+    "correct_named_matches": 11,
+    "correct_unknown_rejections": 16,
+    "wrong_named_matches": 0,
+    "known_labeled_as_unknown": 4
+  },
+  "scope": [
+    "Selected on the same 31 named development labels: 15 originally enrolled and 16 not in the original gallery.",
+    "The 9 Unnamed observations have no identity ground truth and are not scored as strangers.",
+    "Zero observed wrong assignments on a small development set is not a false-match guarantee.",
+    "Applying this point to a larger gallery changes the operating conditions; no held-out accuracy claim."
+  ],
+  "expanded_gallery_proposal": {
+    "source_run": "matching-20261024-193917",
+    "later_frame_observations": 42,
+    "automatic_named_candidates": 28,
+    "verified_correct_names": null,
+    "scope": "No human identity labels on this later frame; candidate correctness is unverified."
+  }
+}
