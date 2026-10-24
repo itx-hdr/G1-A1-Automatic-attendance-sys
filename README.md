@@ -4,10 +4,11 @@ This folder is the separate evaluation copy requested for Week 8. It retains the
 
 ## Start here
 
-Double-click **OPEN_ALL.cmd** to open the result viewer, all three PDF guides, the folder and key source files in VS Code. The environment and pinned YuNet model are already installed on the prepared laptop.
+Double-click **OPEN_ALL.cmd** to open the result viewers, all four PDF guides, the folder and key source files in VS Code. The environment and pinned YuNet model are already installed on the prepared laptop.
 
 For a fresh GitHub checkout, first run **SETUP.cmd** and privately place the supplied photos under `datasets/Database/` as described in `datasets/README.md`. Then run **RUN_EVALUATION.cmd** to create the saved viewer data. Photos, generated results and the local Python environment are intentionally absent from GitHub. The recorded results below describe the prepared laptop run, not a test automatically executed by cloning this branch.
 
+- **OPEN_VIDEO_RESULTS.cmd** opens the completed sampled classroom-video evidence. **RUN_VIDEO_EVALUATION.cmd** reruns the default 180-frame sample; pass a quoted video path for another location.
 - **OPEN_EVALUATION.cmd** opens the saved photo/failure/comparison viewer without rerunning experiments.
 - **RUN_EVALUATION.cmd** creates a new timestamped experiment, runs tests and checks IPC. It can take a few minutes. Refresh any viewer already open after completion.
 - **RUN_TESTS.cmd** runs the 25 correctness checks and saves a log.
@@ -34,13 +35,16 @@ SG02 does not assign identities, track people or decide attendance. Rejected fac
 | Basic backup | Basic gates plus resize passed 53, without pose or alignment |
 | Correctness suite | 25 passed, no skips/errors/failures |
 | Separate processes | 60 frames; 16 accepted tensors and emitted warps verified |
+| Sampled classroom video | 180 frames; 6449 repeated observations; 1364 accepted by Standard; every accepted tensor verified |
 | Laptop camera | Index 0 captured 3 frames at 640 by 480 |
 
 Complete SG02 frame processing averaged 81.9 ms, median 76.8 ms and p95 115.1 ms in this one Windows CPU run with two OpenCV threads. It excludes SG01 detector and SG03 recognition. The experiment includes storage/validation overhead and is not a sustained multi-camera or Jetson FPS result.
 
-These are decisions and correctness checks, not classroom accuracy. Photos have no manual usability or pose-angle labels. The 80 controls derive from the same 20 front photos and are not an independent dataset. Pose uses generic five-point geometry and assumed intrinsics; it rejected two filename Front photos on pitch. Thresholds remain provisional.
+These are decisions and correctness checks, not classroom accuracy. Photos and classroom footage have no manual usability or pose-angle labels. The video samples QualityProcessor directly; its quality-call sums exclude detector/decoding/storage and are not comparable to the earlier full per-photo processing time. The first video pass failed on unreadable trailing index entries; the completed run uses a verified endpoint and all 180 planned samples. The 80 controls derive from the same 20 front photos and are not an independent dataset. Pose uses generic five-point geometry and assumed intrinsics; it rejected two filename Front photos on pitch. Thresholds remain provisional.
 
 ## Documents and folders
+
+- [Classroom video report](documentation/SG02_Classroom_Video_Report.pdf), [video aggregate results](documentation/SG02_Video_Results.json), and [video comparison CSV](documentation/SG02_Video_Comparison.csv): separate fixed-profile evidence from the supplied busy clip. Video, individual crops/tensors and blank labeling sheet remain local; recordings/extracts are not independent sessions.
 
 - [Aggregate results JSON](documentation/SG02_Results_Summary.json) and [comparison CSV](documentation/SG02_Results_Comparison.csv): measured decisions, controls, latency, configuration, test/process counts and limitations; no student identifiers or face data.
 - `documentation/SG02_Week8_Evaluation_Guide.pdf`: rubric mapping, SG02/supporting-subgroup checklist, seven-minute demo, code walkthrough, results and 72 technical questions with answers. Editable Markdown is beside it.
