@@ -1,8 +1,9 @@
 # SG-2: face quality, alignment and preprocessing
+**Week 8 evaluation copy, 24 October 2026:** start with the root [README](../../README.md), current [results](../../documentation/CURRENT_RESULTS.md) and [evaluation guide](../../documentation/SG02_Week8_Evaluation_Guide.pdf). The new dataset runner is `evaluation/run_evaluation.py`; `scripts/verify.py` runs all 25 current tests with supplied student photos. Historical links and evidence below retain their original scope and may point to unavailable prior resources. Do not use the retired portrait fixture.
 
 Latest [public dataset validation](https://github.com/itx-hdr/G1-A1-Automatic-attendance-sys/blob/main/benchmarks/RESULTS.md): blur measurement downsamples ROIs larger than 256 pixels while retaining native small faces and original size/exposure/alignment evidence. Set `max_blur_side: 0` to replay the earlier pixel-scale measurement. Cropped/composited test images do not validate camera pose accuracy.
 
-This module implements the requirements in `H:\SG2.txt`. It reads SG-1's original frame and boxes, computes **quality and accept/reject**, and publishes accepted normalized faces for SG-3. It owns its code, model, schemas, tools, tests and output. It imports no SG-1, SG-3 or SG-4 implementation.
+This module implements the supplied SG02 face quality requirements. It reads SG-1's original frame and boxes, computes **quality and accept/reject**, and publishes accepted normalized faces for SG-3. It owns its code, model, schemas, tools, tests and output. It imports no SG-1, SG-3 or SG-4 implementation.
 
 The baseline runs on CPU: Python handles IPC/lifetimes; OpenCV's compiled C++ operations handle Laplacian, landmark DNN, pose estimation and affine warping, with vectorized NumPy for statistics/tensors. A separately compiled C++ IPC node and Orin ARM profiling are deployment work. See [verification](docs/verification.md) and the [wire interface](docs/interface.md).
 
@@ -20,7 +21,7 @@ No student identities, recognition similarity, track IDs, or attendance decision
 
 ## Install and verify
 
-From `H:\CV_Project`:
+From this project root:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r modules\sg2_face_quality\requirements.txt
