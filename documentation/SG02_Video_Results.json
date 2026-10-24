@@ -1,0 +1,241 @@
+{
+  "status": "completed",
+  "date": "2026-10-24",
+  "run": "video-20261024-174801",
+  "source": {
+    "file": "CR28_busy_15min_29m06s_to_44m06s.mp4",
+    "sha256": "2de2ead8c4a3214816f60b6becfb94810bff9c0231dbbb0518d91fa7a1786b45",
+    "bytes": 359554820,
+    "width": 2560,
+    "height": 1440,
+    "nominal_fps": 25.0,
+    "container_frames": 22504,
+    "duration_seconds": 900.16
+  },
+  "sampling": {
+    "strategy": "Uniform requested frame indices including both selected range endpoints",
+    "requested_samples": 180,
+    "processed_samples": 180,
+    "first_frame": 0,
+    "last_frame": 22499,
+    "requested_end_index_before_decode_probe": 22503,
+    "trailing_unreadable_index_entries": 4,
+    "nominal_spacing_seconds": 5.027709497206704,
+    "every_requested_seek_verified": true,
+    "every_decoded_input_unchanged": true,
+    "no_detection_samples": 0
+  },
+  "detector_adapter": {
+    "name": "Pinned YuNet demonstration adapter, not team SG01",
+    "max_side": 960,
+    "threshold": 0.7,
+    "nms_threshold": 0.3,
+    "forward_ms_per_sample": {
+      "mean": 178.08395666717036,
+      "median": 178.84325003251433,
+      "p95": 189.09591500996612,
+      "min": 158.14630000386387,
+      "max": 226.93909995723516
+    }
+  },
+  "counts": {
+    "sampled_frames": 180,
+    "face_observations": 6449,
+    "standard_accepted": 1364,
+    "standard_rejected": 5085,
+    "standard_tensors_verified": 1364,
+    "faces_per_sample": {
+      "mean": 35.827777777777776,
+      "median": 36.0,
+      "p95": 40.0,
+      "min": 28.0,
+      "max": 43.0
+    }
+  },
+  "original_detected_box_pixels": {
+    "width": {
+      "mean": 34.9237545342903,
+      "median": 32.44135030110681,
+      "p95": 51.121991984049416,
+      "min": 22.140088399251226,
+      "max": 192.46262613932288
+    },
+    "height": {
+      "mean": 44.6815995401564,
+      "median": 41.363032023112,
+      "p95": 66.05153808593745,
+      "min": 27.185956319173158,
+      "max": 235.63334147135424
+    }
+  },
+  "profiles": [
+    {
+      "key": "standard",
+      "name": "Standard blur 80",
+      "face_observations": 6449,
+      "accepted_or_basic_passed": 1364,
+      "rejected": 5085,
+      "reason_counts_overlapping": {
+        "pose_pitch": 217,
+        "pose_yaw": 1383,
+        "landmarks_unavailable": 257,
+        "pose_unreliable": 366,
+        "too_small": 3066,
+        "underexposed": 319,
+        "pose_roll": 51
+      },
+      "process_face_ms": {
+        "mean": 5.694902357370225,
+        "median": 6.490300060249865,
+        "p95": 14.47191995102912,
+        "min": 0.48150005750358105,
+        "max": 56.51869997382164
+      },
+      "summed_quality_function_ms_per_sample": {
+        "mean": 204.03569612600324,
+        "median": 202.96865003183484,
+        "p95": 252.90574985556304,
+        "min": 122.34380003064871,
+        "max": 296.7110996833071
+      },
+      "tensors_verified": 1364,
+      "limitation": "Configured quality decisions, not independently labeled accuracy."
+    },
+    {
+      "key": "blur30",
+      "name": "Blur 30 parameter alternative",
+      "face_observations": 6449,
+      "accepted_or_basic_passed": 1364,
+      "rejected": 5085,
+      "reason_counts_overlapping": {
+        "pose_pitch": 217,
+        "pose_yaw": 1383,
+        "landmarks_unavailable": 257,
+        "pose_unreliable": 366,
+        "too_small": 3066,
+        "underexposed": 319,
+        "pose_roll": 51
+      },
+      "process_face_ms": {
+        "mean": 5.576429415579696,
+        "median": 6.323199952021241,
+        "p95": 13.936639949679373,
+        "min": 0.4819000605493784,
+        "max": 52.14079993311316
+      },
+      "summed_quality_function_ms_per_sample": {
+        "mean": 199.79107389485256,
+        "median": 198.2543003396131,
+        "p95": 247.8697347978595,
+        "min": 117.67920001875609,
+        "max": 315.5853998614475
+      },
+      "tensors_verified": 1364,
+      "limitation": "Configured quality decisions, not independently labeled accuracy."
+    },
+    {
+      "key": "basic",
+      "name": "Basic gates and resize backup",
+      "face_observations": 6449,
+      "accepted_or_basic_passed": 3323,
+      "rejected": 3126,
+      "reason_counts_overlapping": {
+        "too_small": 3066,
+        "underexposed": 319
+      },
+      "process_face_ms": {
+        "mean": 0.5430862149812893,
+        "median": 0.5431999452412128,
+        "p95": 0.9053199784830209,
+        "min": 0.3383000148460269,
+        "max": 3.452399978414178
+      },
+      "summed_quality_function_ms_per_sample": {
+        "mean": 19.45757222452408,
+        "median": 19.018399936612695,
+        "p95": 23.811165138613433,
+        "min": 14.514600043185055,
+        "max": 29.103300184942782
+      },
+      "tensors_verified": 0,
+      "limitation": "No pose/landmarks/alignment or tensor output; not equivalent to full SG02."
+    }
+  ],
+  "standard_config": {
+    "min_width": 32,
+    "min_height": 32,
+    "min_blur_variance": 80.0,
+    "target_blur_variance": 300.0,
+    "max_blur_side": 256,
+    "min_mean_intensity": 45.0,
+    "max_mean_intensity": 210.0,
+    "max_dark_fraction": 0.65,
+    "max_bright_fraction": 0.5,
+    "max_yaw_deg": 45.0,
+    "max_pitch_deg": 35.0,
+    "max_roll_deg": 30.0,
+    "max_pose_error_ratio": 0.12,
+    "min_quality": 0.45,
+    "landmark_score_threshold": 0.6,
+    "min_landmark_box_iou": 0.3,
+    "landmark_context": 0.35,
+    "max_landmark_side": 320,
+    "output_size": 112,
+    "max_alignment_error_px": 12.0,
+    "tensor_mean": [
+      127.5,
+      127.5,
+      127.5
+    ],
+    "tensor_std": [
+      127.5,
+      127.5,
+      127.5
+    ],
+    "camera_matrix": null
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "opencv": "4.12.0",
+    "numpy": "2.2.6",
+    "opencv_threads": 2,
+    "device": "Windows CPU",
+    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+  },
+  "wall_seconds_including_both_profiles_backup_decode_checks_and_previews": 323.53902899997775,
+  "scope": [
+    "Real user-supplied classroom footage; sampled frames, not full-frame or continuous playback evaluation.",
+    "Repeated face observations of the same classroom; no unique-person count or independent test-session claim.",
+    "No manual detection, usability, pose or identity ground truth; no accuracy, FAR/FRR or recognition improvement claim.",
+    "Fixed inherited Standard and preexisting blur30/basic comparisons; no thresholds tuned on the video.",
+    "Every accepted Standard/blur30 RGB tensor checked against normalization and original-frame affine warp.",
+    "QualityProcessor measured directly; V1 artifact/transport behavior is covered by the separate existing IPC check.",
+    "Quality timings exclude decoding, adapter detection, file I/O and correctness checks; they are not end-to-end FPS.",
+    "Sequential single-run timings have no repeated-trial uncertainty; no Jetson/GPU or attendance result.",
+    "Frame previews, individual diagnostics and selected tensors remain in ignored local results."
+  ],
+  "additional_detector_scale_pilot": {
+    "scope": "Exploratory six-frame input-adapter comparison; correlated with the same clip. Counts are not accuracy and are not pooled with the 180-frame run.",
+    "samples": 6,
+    "settings": [
+      {
+        "max_side": 960,
+        "face_observations": 215,
+        "standard_accepted": 42,
+        "mean_detector_forward_ms": 183.4659833693877
+      },
+      {
+        "max_side": 1920,
+        "face_observations": 226,
+        "standard_accepted": 58,
+        "mean_detector_forward_ms": 722.4717499921098
+      }
+    ]
+  },
+  "earlier_attempt": {
+    "status": "failed_incomplete",
+    "cause": "Advertised final MP4 frames 22500-22503 were unreadable; first attempt stopped at its final requested frame.",
+    "fix": "Verify a readable endpoint before freezing the schedule. Completed run spans frame 0 through 22499 with all 180 requested samples decoded; no interior sample is skipped."
+  }
+}

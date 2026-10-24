@@ -48,4 +48,4 @@ The shared feasibility issue asks for three credible references and the supplied
 - SG06 support task: https://github.com/users/itx-hdr/projects/2?pane=issue&itemId=264696238
 - Optional shared screening: https://github.com/itx-hdr/G1-A1-Automatic-attendance-sys/issues/2
 
-Only local documents and launchers were updated. Any future team board or publication action must be handled separately under the user's instruction to leave GitHub unchanged.
+The initial review updated only local documents and launchers. The user subsequently authorized SG02-only publication: source, guides and aggregate photo/video results belong on the existing sg2-face-quality branch. Main, other subgroup branches, board assignments/statuses and repository settings remain unchanged. Raw student photos, videos and individual face artifacts stay local.

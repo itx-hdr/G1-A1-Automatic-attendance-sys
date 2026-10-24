@@ -151,7 +151,7 @@ Show one accepted and one rejected original, controlled failures, the algorithm 
 
 Source inspection confirms that SG03 expects SG02's tensor format; it is not a new SG03 run. The local demo uses a detector adapter and validating consumer. Week 8 permits this PC/saved-input prototype; replace helpers with real neighbors when available. SG04/SG05 internals are outside your SG02 demonstration.
 
-Your SG02 board card was Todo and unassigned. Local examples, statistics, alternatives and tensor evidence are prepared. Paired SG03 recognition impact and named ownership remain follow-up. GitHub was left unchanged.
+Your SG02 card was Todo and unassigned when inspected. Code, guides and aggregate results are now on sg2-face-quality. Paired SG03 impact and named ownership remain follow-up. Private video and face data stay local.
 
 ### A concise answer for the evaluator
 
@@ -159,11 +159,11 @@ SG02 uses Laplacian variance for blur, brightness statistics for illumination, o
 
 ### Sources and code evidence
 
-The reviewed snapshot and provenance are in reference/team_repository_snapshot. Current SG02 source is under modules/sg2_face_quality/sg2_face_quality. Experiment and process evidence are described in the companion evaluation guide.
+The reviewed snapshot and provenance are in reference/team_repository_snapshot. Current SG02 source is under modules/sg2_face_quality/sg2_face_quality. Photo and sampled-video evidence is in the evaluation guide and SG02_Classroom_Video_Report.pdf.
 
 - Team source at reviewed commit: https://github.com/itx-hdr/G1-A1-Automatic-attendance-sys/tree/42da6149e46c3b6df822bf87c5d6d0ebc4431376
 - OpenCV YuNet API and landmarks: https://docs.opencv.org/4.12.0/d0/dd4/tutorial_dnn_face.html
 - OpenCV pose solver: https://docs.opencv.org/4.12.0/d5/d1f/calib3d_solvePnP.html
 - Researched MediaPipe alternative: https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker/python
 
-The team repository and board were read only. All document changes are local.
+The initial review was read only. Only SG02 source, guides and aggregate results were subsequently published.

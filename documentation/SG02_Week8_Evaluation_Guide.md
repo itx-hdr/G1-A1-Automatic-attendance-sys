@@ -4,7 +4,7 @@ CS477 Computer Vision Attendance Monitoring
 
 Prepared 24 October 2026 for the evaluation expected on 28 October 2026
 
-SG02 is a working PC prototype for face quality assessment, alignment and preprocessing. It consumes original face pixels and detector boxes, rejects unsuitable observations, and emits aligned RGB faces and normalized tensors for SG03. This package includes a reproducible saved-input demo, a live webcam viewer, comparative experiments, V1 contracts and measured correctness checks. Physical Jetson readiness and shared GitHub governance still require team evidence.
+SG02 is a working PC prototype for face quality assessment, alignment and preprocessing. It consumes original face pixels and detector boxes, rejects unsuitable observations, and emits aligned RGB faces and normalized tensors for SG03. This package includes reproducible photo and sampled classroom-video demos, a live webcam viewer, comparative experiments, V1 contracts and measured correctness checks. Physical Jetson readiness and shared GitHub governance still require team evidence.
 
 ## 1 What is ready to demonstrate
 
@@ -19,6 +19,7 @@ The inherited SG02 production algorithm is retained. New work adds the supplied-
 | Correctness suite | 25 tests passed with no failures, errors or skips |
 | Three process handoff | 60 frames and 60 faces; all 16 accepted tensors verified |
 | Windows camera probe | Camera index 0 returned 3 frames at 640 by 480 |
+| Sampled classroom video | 180 frames; 6449 repeated face observations; 1364 accepted; all accepted tensors verified |
 
 These are operational and diagnostic results. The original photos have person/view filename labels but no independent usability or pose-angle ground truth. The controlled transformations share their source photos. No classroom recognition accuracy, attendance accuracy, physical liveness result or Jetson performance is established.
 
@@ -26,10 +27,10 @@ These are operational and diagnostic results. The original photos have person/vi
 
 Your own technical demonstration is SG02: image usability, alignment and normalized output. From SG01 obtain an original BGR frame plus original-coordinate boxes and file lifetime. From SG03 obtain confirmation/consumption of the RGB CHW float32 112 by 112 tensor; measure recognition impact jointly if claiming it. SG06 supplies shared Jetson boot/environment/camera evidence. SG04/SG05 internals are outside your SG02 demonstration.
 
-Authenticated browser review confirmed the existing repository and board at main commit 42da6149e46c3b6df822bf87c5d6d0ebc4431376. Your SG02 task was Todo with no assignee; local examples, statistics and alternatives are prepared, while real SG03 impact and actual ownership remain follow-up. SG01/SG02 and SG02/SG03 schema snapshots match. Source/static checks are distinct from live neighbor execution. GitHub was left unchanged.
+Authenticated browser review confirmed the existing repository and board at main commit 42da6149e46c3b6df822bf87c5d6d0ebc4431376. Your SG02 task was Todo with no assignee; local examples, statistics and alternatives are prepared, while real SG03 impact and actual ownership remain follow-up. SG01/SG02 and SG02/SG03 schema snapshots match. Source/static checks are distinct from live neighbor execution. SG02 source, guides and aggregate results were subsequently published to sg2-face-quality under user authorization. Main and the other subgroup branches remain unchanged; board ownership still needs team action.
 
 | Week 8 criterion | Marks | What to show |
-| Working prototype | 7 | OPEN_EVALUATION.cmd; inspect accepted and rejected faces; optionally LIVE_CAMERA.cmd |
+| Working prototype | 7 | OPEN_EVALUATION.cmd and OPEN_VIDEO_RESULTS.cmd; inspect accepted/rejected faces; optionally LIVE_CAMERA.cmd |
 | Primary and backup selection | 4 | Results and comparison tab; explain measured tradeoffs and researched MediaPipe alternative |
 | V1 contract and reproducibility | 2 | Schema files, example messages, RUN_EVALUATION.cmd and normalization checks |
 | Preliminary results and limits | 2 | Saved measurements, controlled failures, pose limitations and data plan |
@@ -49,11 +50,11 @@ The Week 8 PDF allows development-PC prototypes and standardized upstream inputs
 2. Open Photo review. Select an accepted front photo. Show the original box, exact ROI, five landmarks, quality measurements and aligned 112 by 112 RGB output. Expand the output descriptor to show shape, color order and normalization.
 3. Select a rejected side view and a rejected front view. Explain the actual reasons. A rejected observation has no normalized artifact. Show that detection confidence and quality are different values.
 4. Open Controlled failures. Show blur, dark, bright and small examples. Explain that the same real box is propagated to isolate SG02 from detector misses; quality processing remains real.
-5. Open Results and comparison. State 16 of 60 accepted under Standard, 19 under blur 30, and 53 passing the basic fallback. Explain why higher acceptance alone is not better accuracy.
+5. Open Results and comparison. State 16 of 60 accepted under Standard, 19 under blur 30, and 53 passing the basic fallback. Explain why higher acceptance alone is not better accuracy. Then open OPEN_VIDEO_RESULTS.cmd and show one fixed classroom moment with its accepted/rejected crops; quote the separate video report.
 6. Run RUN_TESTS.cmd or show its saved log. Run RUN_IPC_DEMO.cmd to demonstrate separate-process handoff and tensor verification. Keep the saved reports available if a live command is interrupted.
 7. Open the actual team board and SG06 target evidence. Close by stating the remaining classroom labels, calibration and Jetson work. If time permits, run LIVE_CAMERA.cmd and press Q or Escape to exit.
 
-The first RUN_EVALUATION.cmd execution reprocesses all images and controls and can take a few minutes. Prepare the saved viewer before the evaluator arrives. The model and environment are already installed locally; no internet is needed for the prepared demo. SETUP.cmd needs internet when rebuilding a missing environment or model.
+RUN_VIDEO_EVALUATION.cmd processes a 180-frame sample across the busy classroom clip and takes several minutes; demonstrate its saved viewer during evaluation. The first RUN_EVALUATION.cmd execution reprocesses all images and controls and can take a few minutes. Prepare the saved viewer before the evaluator arrives. The model and environment are already installed locally; no internet is needed for the prepared demo. SETUP.cmd needs internet when rebuilding a missing environment or model.
 
 ## 4 Selected method and backup
 
@@ -345,7 +346,7 @@ The default artifact store limits 4096 files and 256 MiB per run/session. A comp
 
 ### Q55 What exactly was tested
 
-Sixty supplied originals, 80 severe diagnostic transformations, 25 unit/regression tests and a 60-frame separate-process replay. These overlap in source data, so their counts must not be added as independent samples.
+The saved photo experiment covers 60 originals and 80 correlated diagnostic transformations; 25 correctness tests and a 60-frame process replay also passed. The separate classroom run samples 180 frames and processes 6449 repeated face observations; Standard accepts 1364 and rejects 5085. Every accepted tensor is checked. The video directly exercises QualityProcessor; V1 artifact transport is checked separately by IPC. These counts overlap source data and must not be pooled as independent samples.
 
 ### Q56 What do 80 successful probes prove
 
@@ -381,7 +382,7 @@ No. SG02 frame time ends after processing/storage and excludes capture/detection
 
 ### Q64 What additional data is most valuable
 
-Representative classroom video at the intended camera position, independent photo sessions, natural lighting/motion/occlusion variation, manual quality labels and calibrated pose/camera data. The separate data plan specifies a practical collection protocol.
+The supplied classroom footage is now available and sampled video evidence is prepared. Next obtain independent usability labels, camera/pose calibration and an independently recorded session. Multiple extracts of this recording do not create independent people or sessions. Label the provided blank crop sheet before evaluating false accepts/rejects; the data plan gives the protocol.
 
 ## 13 Questions about deployment and teamwork
 
@@ -399,15 +400,15 @@ Index 0 returned three 640 by 480 frames through Windows DirectShow. It proves a
 
 ### Q68 What must SG06 supply
 
-Actual Jetson boot/model/storage, JetPack/Ubuntu and development-stack versions, power/cooling details, successful target camera acquisition and current blockers. Use embedded_sg6/JETSON_READINESS.md to collect evidence.
+Actual Jetson boot/model/storage, JetPack/Ubuntu and development-stack versions, power/cooling details, successful target camera acquisition and current blockers. Use documentation/DATA_AND_READINESS_GAPS.md for the SG02 target checklist; the local embedded_sg6 template is an additional aid.
 
 ### Q69 What is missing from GitHub evidence
 
-The private repository and board were verified through the authenticated browser. The SG02 card is Todo with no assignee. Link the local evidence to actual subgroup owners and coordination records through the team process; a real SG03 recognition-impact experiment remains pending. No GitHub state was changed. A browser read does not establish every member can clone/pull or prove physical Jetson readiness.
+The repository and board were verified in the browser. SG02 source, guides and aggregate results were subsequently published to its existing sg2-face-quality branch as abdulrehman543778. The observed SG02 board card was Todo and unassigned; actual owners, status and genuine coordination records still need team follow-up. Real paired SG03 impact and physical Jetson readiness remain unverified. Main and other subgroup branches were not edited.
 
 ### Q70 What if internet or camera fails during evaluation
 
-Use the already-prepared offline photo viewer, saved measurements, archived inputs/outputs and logs. Keep the model locally. Report a camera failure explicitly and use a video/saved-input fallback without relabeling it as live capture.
+Use the already-prepared offline photo/video viewers, saved measurements, archived inputs/outputs and logs. Keep the model locally. Report a camera failure explicitly and use a video/saved-input fallback without relabeling it as live capture.
 
 ### Q71 What should each student be able to explain
 
@@ -422,6 +423,8 @@ Keep the reproducible standard baseline, collect representative labeled classroo
 Current evidence is under evaluation/results/run-20261024-132450. It includes summary.json, measurements.csv, manifest.json, sg1.jsonl, sg2.jsonl, immutable frame files, accepted RGB/tensor files and review previews. unit_tests.json and unit_tests.log contain the correctness suite. ipc_latest.json points to the current three-process report. camera_probe_0.log records the three-frame PC capture probe.
 
 OPEN_ALL.cmd opens the viewer, PDF guides, project folder and key source files in VS Code. RUN_EVALUATION.cmd creates a fresh timestamped run; earlier evidence is retained. RUN_IPC_DEMO.cmd verifies current saved inputs without collecting new data. LIVE_CAMERA.cmd opens the actual camera until Q or Escape; it does not record video or identify students. For a supplied video, run .venv/Scripts/python.exe evaluation/live_demo.py --video with the video path.
+
+The current classroom summary is documentation/SG02_Video_Results.json and its comparison CSV. SG02_Classroom_Video_Report.pdf explains the 180-frame selection, verified frame/tensor checks and four unreadable trailing index entries. Private previews and diagnostics are under evaluation/results/video-20261024-174801. The video is sampled processing, not an end-to-end FPS or identity result.
 
 Primary requirement sources are the supplied CS477 Midterm Project Evaluation PDF, pages 1 and 2, and CS477 SEECS CV Face Off 2026 Project Guide, pages 2, 4 through 7. These define the rubric, SG02 boundary, interface practice and integration roadmap.
 
