@@ -255,34 +255,7 @@ class StorageProtocolTests(unittest.TestCase):
             validate_input(source)
 
 
-class RealLandmarkTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        image_path = MODULE_ROOT/'output/samples/lena.jpg'
-        if not DEFAULT_MODEL.is_file() or not image_path.is_file():
-            raise unittest.SkipTest('Download SG-2 model and prepare quality fixtures first')
-        cls.image = cv2.imread(str(image_path))
-        cls.processor = QualityProcessor()
-
-    def test_real_face_is_aligned_and_confidence_does_not_change_quality(self):
-        low, pair, _ = self.processor.process_face(self.image, {'bbox': [210, 180, 145, 215], 'confidence': .2}, 0)
-        high, _, _ = self.processor.process_face(self.image, {'bbox': [210, 180, 145, 215], 'confidence': .99}, 0)
-        self.assertTrue(low['accepted'], low['rejection_reasons'])
-        self.assertIsNotNone(pair)
-        self.assertAlmostEqual(low['quality'], high['quality'])
-        self.assertEqual(len(low['landmarks']), 5)
-
-    def test_real_motion_blur_and_dark_faces_are_rejected(self):
-        kernel = np.zeros((41, 41), np.float32)
-        kernel[20] = 1/41
-        blurred = cv2.filter2D(self.image, -1, kernel)
-        dark = (self.image*.08).astype(np.uint8)
-        for image, expected in [(blurred, 'blur'), (dark, 'underexposed')]:
-            result, pair, _ = self.processor.process_face(image, {'bbox': [210, 180, 145, 215], 'confidence': .9}, 0)
-            self.assertFalse(result['accepted'])
-            self.assertIn(expected, result['rejection_reasons'])
-            self.assertIsNone(pair)
-
+# Real-model regressions use the supplied student photos in evaluation/test_student_data.py.
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
