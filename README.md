@@ -42,6 +42,7 @@ These are decisions and correctness checks, not classroom accuracy. Photos have 
 
 ## Documents and folders
 
+- [Aggregate results JSON](documentation/SG02_Results_Summary.json) and [comparison CSV](documentation/SG02_Results_Comparison.csv): measured decisions, controls, latency, configuration, test/process counts and limitations; no student identifiers or face data.
 - `documentation/SG02_Week8_Evaluation_Guide.pdf`: rubric mapping, SG02/supporting-subgroup checklist, seven-minute demo, code walkthrough, results and 72 technical questions with answers. Editable Markdown is beside it.
 - `documentation/SG02_Algorithms_Explained.pdf`: each algorithm, its purpose, how it works, selection rationale, code location and limitation; focused on SG02.
 - `documentation/SG02_Data_and_Readiness_Plan.pdf`: requested extra-data/video needs, collection protocol, four-day plan, GitHub and Jetson evidence gaps.
