@@ -21,3 +21,7 @@ The evaluation guide and separate data/readiness plan define next experiments: i
 ## Read only repository verification later on 24 October 2026
 
 Authenticated browser access resolved the repository-reading blocker. Main commit 42da6149e46c3b6df822bf87c5d6d0ebc4431376 was downloaded as a local source snapshot; all SG02 production files match it. SG01/SG02 and SG02/SG03 schemas match as JSON, and SG03 normalization agrees with the SG02 output. The SG02 board task is Todo with no assignee; the focused handoff document records its required evidence and the support needed from SG01, SG03 and SG06. Only documentation/static inspection occurred in this update; no model, video, camera or hardware benchmarks were rerun. All earlier execution counts remain point-in-time evidence. GitHub was not modified.
+
+## Aggregate results publication later on 24 October 2026
+
+After the initial read-only review, the user authorized SG02-only publication and requested results too. [Aggregate results JSON](SG02_Results_Summary.json) contains the measured counts, per-view decisions, overlapping reasons, correlated controls, configuration, timing, environment, 25-test outcome and 60-frame process-check outcome. [Comparison CSV](SG02_Results_Comparison.csv) provides the three measured approaches in a portable table. These are exports of the existing saved run, not new experiments. Student identifiers, individual face coordinates/landmarks, photos, crops, tensors and raw per-person records remain local.
