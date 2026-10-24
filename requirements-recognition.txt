@@ -1,0 +1,3 @@
+# Optional downstream SG02 preprocessing/matching comparison; CPU only.
+onnxruntime==1.30.0
+onnx==1.19.0

@@ -1,8 +1,14 @@
 attrs==26.1.0
+flatbuffers==25.12.19
 jsonschema==4.25.1
 jsonschema-specifications==2025.9.1
+ml_dtypes==0.6.0
 numpy==2.2.6
+onnx==1.19.0
+onnxruntime==1.30.0
 opencv-python==4.12.0.88
+packaging==26.3
+protobuf==7.36.2
 pyzmq==27.1.0
 referencing==0.37.0
 rpds-py==2026.9.1
