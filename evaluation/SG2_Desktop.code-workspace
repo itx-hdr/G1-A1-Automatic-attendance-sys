@@ -1,0 +1,50 @@
+{
+  "folders": [
+    {
+      "path": ".."
+    }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv"
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "SG2 Desktop - Run and inspect results",
+        "type": "debugpy",
+        "request": "launch",
+        "program": "${workspaceFolder}/evaluation/desktop_demo.py",
+        "cwd": "${workspaceFolder}",
+        "console": "integratedTerminal",
+        "justMyCode": true,
+        "args": [
+          "--manifest",
+          "${workspaceFolder}/Inputs/cases.json",
+          "--input-root",
+          "${workspaceFolder}",
+          "--output-dir",
+          "${workspaceFolder}/evaluation/results/desktop",
+          "--break-after-run"
+        ]
+      },
+      {
+        "name": "SG2 Desktop - Run without pausing",
+        "type": "debugpy",
+        "request": "launch",
+        "program": "${workspaceFolder}/evaluation/desktop_demo.py",
+        "cwd": "${workspaceFolder}",
+        "console": "integratedTerminal",
+        "justMyCode": true,
+        "args": [
+          "--manifest",
+          "${workspaceFolder}/Inputs/cases.json",
+          "--input-root",
+          "${workspaceFolder}",
+          "--output-dir",
+          "${workspaceFolder}/evaluation/results/desktop"
+        ]
+      }
+    ]
+  }
+}

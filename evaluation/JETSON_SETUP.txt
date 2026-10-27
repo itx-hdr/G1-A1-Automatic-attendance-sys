@@ -1,0 +1,75 @@
+SG2 JETSON ORIN NANO 8GB SETUP
+27 October 2026
+
+Scope: SG2 face quality, landmarks, pose, alignment and normalized image pixels.
+This is an installation guide. These commands have not been executed on the
+physical Jetson. The completed execution is on the Windows development laptop.
+
+DIRECT DEPENDENCIES
+Python >=3.10 (use the supported interpreter on the installed JetPack image).
+numpy==2.2.6              Image arrays, statistics and geometry.
+opencv-python==4.12.0.88  CPU YuNet inference, image processing, pose and alignment.
+pyzmq==27.1.0            Inter-subgroup ZeroMQ messaging.
+jsonschema==4.25.1       V1 input/output message validation.
+Local attendance-sg2-face-quality package version 0.1.0.
+Build metadata declares setuptools>=68; pip installs its build requirement.
+pip resolves transitive dependencies automatically.
+
+MODEL FILE
+Official March 2023 YuNet ONNX, MIT license, 232589 bytes.
+SHA256: 8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4
+The SG2 download-model command uses the pinned source/checksum.
+The prepared evaluation copy already includes this model.
+
+CHECK THE ACTUAL DEVICE FIRST
+uname -m
+python3 --version
+cat /etc/nv_tegra_release
+
+The architecture should be aarch64. Use Python >=3.10. The actual JetPack/L4T
+version has not been supplied, so no new JetPack or system Python version is
+prescribed here. Keep the existing supported device image.
+
+UBUNTU PREREQUISITES, IF MISSING
+sudo apt update
+sudo apt install -y python3-venv python3-pip git libgl1 libglib2.0-0
+
+INSTALL FROM THE PROJECT DIRECTORY ON THE JETSON
+# Select the path matching your copy:
+SG2_MODULE=modules/sg2_face_quality
+# For the SG-02 (Evaluation) folder, use this instead:
+# SG2_MODULE=Code/modules/sg2_face_quality
+
+python3 -m venv .venv-sg2
+source .venv-sg2/bin/activate
+python -m pip install --upgrade pip
+python -m pip install --dry-run --only-binary=:all: -r "$SG2_MODULE/requirements.txt"
+python -m pip install --only-binary=:all: -r "$SG2_MODULE/requirements.txt"
+python -m pip install --no-deps -e "$SG2_MODULE"
+python -m sg2_face_quality download-model
+python -m pip check
+python -c "import cv2, numpy, zmq, jsonschema; print('OpenCV', cv2.__version__); print('NumPy', numpy.__version__); print('ZeroMQ', zmq.__version__)"
+python -m sg2_face_quality --help
+
+If binary dependency resolution fails, retain the error and check the device's
+Python/L4T versions before changing its environment. The Windows .venv folder
+and .cmd launchers cannot be reused as the Jetson Linux environment.
+
+CPU AND OTHER SUBGROUPS
+The pip opencv-python package is a CPU build. SG2 Standard and recovery need
+no separate PyTorch, TensorFlow, dlib, MediaPipe, ONNX Runtime, CUDA, cuDNN or
+TensorRT installation. The ONNX model is loaded by OpenCV DNN.
+Install only one OpenCV pip distribution in this isolated environment.
+SG1/SG3 may have their own runtime requirements; this SG2 list is not a
+complete installer for all subgroups. Their owners must match GPU components
+to the actual installed JetPack image.
+SG2 reads original frames from SG1; it does not acquire the camera itself.
+Live integration also requires shared artifact paths and agreed endpoints/
+lifetimes, which are configuration requirements rather than pip packages.
+
+PRIMARY REFERENCES
+https://pypi.org/project/numpy/2.2.6/
+https://pypi.org/project/opencv-python/4.12.0.88/
+https://pypi.org/project/pyzmq/27.1.0/
+https://pypi.org/project/jsonschema/4.25.1/
+https://docs.nvidia.com/jetson/index.html
