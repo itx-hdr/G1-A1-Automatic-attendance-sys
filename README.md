@@ -1,3 +1,5 @@
+> **27 October 2026 — native Run and Debug:** Open [evaluation/SG2_Desktop.code-workspace](evaluation/SG2_Desktop.code-workspace), select the local Python interpreter and press F5. The actual SG2 program displays inputs, output crops, measurements and rejection reasons in an OpenCV desktop window. See [desktop instructions](evaluation/DESKTOP_DEMO.md) and [Jetson setup](evaluation/JETSON_SETUP.txt). On the prepared laptop use SG02_Evaluation.code-workspace in SG-02 (Evaluation). Choose Run without pausing for the presentation, or inspect the debugger pause and press F5 to continue. Private input images and their manifest must be supplied locally.
+
 # SG02 Week 8 face quality and alignment
 
 ## Camera recovery extension - 24 October 2026
