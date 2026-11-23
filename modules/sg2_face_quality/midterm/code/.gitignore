@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+modules/sg2_face_quality/assets/*.onnx
+Inputs/
+run_outputs/
+evaluation/results/
