@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-23T23:37:04.284858+05:00",
+  "tests_run": 33,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "status": "passed",
+  "scope": "SG2 quality, geometry, recovery, storage and mock transport. No identification or Jetson execution."
+}
