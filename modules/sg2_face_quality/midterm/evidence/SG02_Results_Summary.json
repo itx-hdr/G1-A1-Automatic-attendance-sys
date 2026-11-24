@@ -1,0 +1,239 @@
+{
+  "date": "2026-10-24",
+  "run": "run-20261024-132450",
+  "counts": {
+    "photos": 60,
+    "people_labels": 20,
+    "face_observations": 60,
+    "accepted": 16,
+    "no_detection_photos": 0,
+    "rejected": 44
+  },
+  "by_view": {
+    "Front": {
+      "photos": 20,
+      "accepted": 15,
+      "faces": 20
+    },
+    "Left": {
+      "photos": 20,
+      "accepted": 1,
+      "faces": 20
+    },
+    "Right": {
+      "photos": 20,
+      "accepted": 0,
+      "faces": 20
+    }
+  },
+  "reasons": {
+    "pose_unreliable": 34,
+    "pose_yaw": 33,
+    "pose_pitch": 12,
+    "pose_roll": 9,
+    "blur": 7
+  },
+  "controls": {
+    "blur": {
+      "n": 20,
+      "expected_reason_hits": 20
+    },
+    "dark": {
+      "n": 20,
+      "expected_reason_hits": 20
+    },
+    "bright": {
+      "n": 20,
+      "expected_reason_hits": 20
+    },
+    "small": {
+      "n": 20,
+      "expected_reason_hits": 20
+    }
+  },
+  "comparison": [
+    {
+      "name": "Standard blur 80",
+      "accepted": 16,
+      "rejected": 44,
+      "mean_face_ms": 54.26044167640308,
+      "reasons": {
+        "pose_unreliable": 34,
+        "pose_yaw": 33,
+        "pose_pitch": 12,
+        "pose_roll": 9,
+        "blur": 7
+      },
+      "config": {
+        "min_width": 32,
+        "min_height": 32,
+        "min_blur_variance": 80.0,
+        "target_blur_variance": 300.0,
+        "max_blur_side": 256,
+        "min_mean_intensity": 45.0,
+        "max_mean_intensity": 210.0,
+        "max_dark_fraction": 0.65,
+        "max_bright_fraction": 0.5,
+        "max_yaw_deg": 45.0,
+        "max_pitch_deg": 35.0,
+        "max_roll_deg": 30.0,
+        "max_pose_error_ratio": 0.12,
+        "min_quality": 0.45,
+        "landmark_score_threshold": 0.6,
+        "min_landmark_box_iou": 0.3,
+        "landmark_context": 0.35,
+        "max_landmark_side": 320,
+        "output_size": 112,
+        "max_alignment_error_px": 12.0,
+        "tensor_mean": [
+          127.5,
+          127.5,
+          127.5
+        ],
+        "tensor_std": [
+          127.5,
+          127.5,
+          127.5
+        ],
+        "camera_matrix": null
+      }
+    },
+    {
+      "name": "Camera tolerant blur 30",
+      "accepted": 19,
+      "rejected": 41,
+      "mean_face_ms": 45.78457999353608,
+      "reasons": {
+        "pose_unreliable": 38,
+        "pose_yaw": 37,
+        "pose_pitch": 13,
+        "pose_roll": 10
+      },
+      "config": {
+        "min_width": 32,
+        "min_height": 32,
+        "min_blur_variance": 30,
+        "target_blur_variance": 300.0,
+        "max_blur_side": 256,
+        "min_mean_intensity": 45.0,
+        "max_mean_intensity": 210.0,
+        "max_dark_fraction": 0.65,
+        "max_bright_fraction": 0.5,
+        "max_yaw_deg": 45.0,
+        "max_pitch_deg": 35.0,
+        "max_roll_deg": 30.0,
+        "max_pose_error_ratio": 0.12,
+        "min_quality": 0.45,
+        "landmark_score_threshold": 0.6,
+        "min_landmark_box_iou": 0.3,
+        "landmark_context": 0.35,
+        "max_landmark_side": 320,
+        "output_size": 112,
+        "max_alignment_error_px": 12.0,
+        "tensor_mean": [
+          127.5,
+          127.5,
+          127.5
+        ],
+        "tensor_std": [
+          127.5,
+          127.5,
+          127.5
+        ],
+        "camera_matrix": null
+      }
+    },
+    {
+      "name": "Backup basic gates and resize",
+      "accepted": 53,
+      "rejected": 7,
+      "mean_face_ms": 2.542850010407468,
+      "controlled_rejections": 80,
+      "limitation": "No landmarks, pose gate or geometric alignment; not equivalent to production SG2."
+    }
+  ],
+  "config": {
+    "min_width": 32,
+    "min_height": 32,
+    "min_blur_variance": 80.0,
+    "target_blur_variance": 300.0,
+    "max_blur_side": 256,
+    "min_mean_intensity": 45.0,
+    "max_mean_intensity": 210.0,
+    "max_dark_fraction": 0.65,
+    "max_bright_fraction": 0.5,
+    "max_yaw_deg": 45.0,
+    "max_pitch_deg": 35.0,
+    "max_roll_deg": 30.0,
+    "max_pose_error_ratio": 0.12,
+    "min_quality": 0.45,
+    "landmark_score_threshold": 0.6,
+    "min_landmark_box_iou": 0.3,
+    "landmark_context": 0.35,
+    "max_landmark_side": 320,
+    "output_size": 112,
+    "max_alignment_error_px": 12.0,
+    "tensor_mean": [
+      127.5,
+      127.5,
+      127.5
+    ],
+    "tensor_std": [
+      127.5,
+      127.5,
+      127.5
+    ],
+    "camera_matrix": null
+  },
+  "sg2_frame_ms": {
+    "mean": 81.94188334358235,
+    "median": 76.81835000403225,
+    "p95": 115.12508503510617
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "opencv": "4.12.0",
+    "numpy": "2.2.6",
+    "threads": 2,
+    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "model_bytes": 232589
+  },
+  "scope": "Windows CPU. Original photos have filename person/view labels, no independent usability/pose ground truth. Controlled transformations are correlated diagnostic probes, not held-out classroom accuracy. SG1-compatible demo detector, real SG2, validating downstream consumer; no recognition or attendance. Timing excludes detector and downstream recognition.",
+  "publication_scope": "Aggregate SG02 results only. No person identifiers, source photo filenames, face coordinates/landmarks, images, tensors or raw per-person records.",
+  "correctness_suite": {
+    "status": "passed",
+    "tests_run": 25,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "scope": "SG2 unit, geometry, storage, schema, mock IPC, and supplied-photo real-model regression tests. This is correctness evidence, not classroom accuracy."
+  },
+  "three_process_check": {
+    "status": "passed",
+    "counts": {
+      "frames": 60,
+      "faces": 60,
+      "accepted": 16,
+      "rejected": 44,
+      "tensors_verified": 16
+    },
+    "scope": "Real SG2 across 3 processes, archived files, deterministic PUSH/PULL. Upstream photo replay adapter and downstream validation fixture; not team SG1/SG3 integration, recognition accuracy, or live-lease throughput."
+  },
+  "limitations": [
+    "Accept/reject counts are configured decisions, not independently labeled usability or recognition accuracy.",
+    "The 80 controls derive from the same 20 Front source photos and are not independent evaluation samples.",
+    "The generic five-point pose and assumed intrinsics require calibration; two Front photos failed the pitch gate.",
+    "Per-face comparison timings are single sequential runs without repeated-trial uncertainty.",
+    "Frame timing includes SG02 validation/storage but excludes the detector, downstream recognition and GUI.",
+    "Helper upstream replay and downstream validation are not actual SG01/SG03 inference integration.",
+    "No classroom video, actual Jetson/GPU benchmark, recognition accuracy, attendance accuracy or liveness result is claimed.",
+    "Results were measured on 24 October 2026; publication did not rerun the model/hardware experiments."
+  ],
+  "local_evidence_sha256": {
+    "latest.json": "c4992bd4f07f0bace13fbdf8193409ef6851bfbace189c295f1ba1862114da17",
+    "unit_tests.json": "a0fe30663fa4b0dd3ab0b9ba3632b1ee6b91f110d55d321683c9d3d00fc790f8",
+    "unit_tests.log": "1ce1412a24954aff8f866d1dc93028ff2910d77a2923f18e3d49996564499bfe",
+    "ipc_latest.json": "413b5f426fe681b957b2ee8465d8baeba081e168ccdba15d832cdcc3e5698ae9"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "run": "desktop-20261123-233701-267139",
+  "status": "passed",
+  "input_images": 11,
+  "face_observations": 43,
+  "totals": {
+    "standard": {
+      "accepted": 10,
+      "rejected": 33
+    },
+    "recovery": {
+      "accepted": 19,
+      "rejected": 24
+    },
+    "backup": {
+      "accepted": 24,
+      "rejected": 19
+    }
+  },
+  "accepted_tensor_pairs_verified": {
+    "standard": 10,
+    "recovery": 19
+  },
+  "controls_verified": 4,
+  "configs": {
+    "standard": {
+      "min_width": 32,
+      "min_height": 32,
+      "min_blur_variance": 80.0,
+      "target_blur_variance": 300.0,
+      "max_blur_side": 256,
+      "min_mean_intensity": 45.0,
+      "max_mean_intensity": 210.0,
+      "max_dark_fraction": 0.65,
+      "max_bright_fraction": 0.5,
+      "max_yaw_deg": 45.0,
+      "max_pitch_deg": 35.0,
+      "max_roll_deg": 30.0,
+      "max_pose_error_ratio": 0.12,
+      "min_quality": 0.45,
+      "landmark_score_threshold": 0.6,
+      "min_landmark_box_iou": 0.3,
+      "landmark_context": 0.35,
+      "max_landmark_side": 320,
+      "output_size": 112,
+      "max_alignment_error_px": 12.0,
+      "tensor_mean": [
+        127.5,
+        127.5,
+        127.5
+      ],
+      "tensor_std": [
+        127.5,
+        127.5,
+        127.5
+      ],
+      "camera_matrix": null
+    },
+    "recovery": {
+      "min_width": 32,
+      "min_height": 32,
+      "min_blur_variance": 80.0,
+      "target_blur_variance": 300.0,
+      "max_blur_side": 256,
+      "min_mean_intensity": 45.0,
+      "max_mean_intensity": 210.0,
+      "max_dark_fraction": 0.65,
+      "max_bright_fraction": 0.5,
+      "max_yaw_deg": 60.0,
+      "max_pitch_deg": 50.0,
+      "max_roll_deg": 85.0,
+      "max_pose_error_ratio": 0.12,
+      "min_quality": 0.45,
+      "landmark_score_threshold": 0.6,
+      "min_landmark_box_iou": 0.3,
+      "landmark_context": 0.35,
+      "max_landmark_side": 320,
+      "output_size": 112,
+      "max_alignment_error_px": 12.0,
+      "tensor_mean": [
+        127.5,
+        127.5,
+        127.5
+      ],
+      "tensor_std": [
+        127.5,
+        127.5,
+        127.5
+      ],
+      "camera_matrix": null
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "opencv": "4.12.0",
+    "numpy": "2.2.6",
+    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "elapsed_seconds": 20.849,
+  "scope": "Actual SG2 CPU processing of private saved inputs and supplied boxes. No identity inference, attendance or Jetson timing. Recovery has explicitly wider pose limits; backup is resize only.",
+  "prepared_date_client": "2026-11-23",
+  "measured_timestamp": "2026-11-23T23:37:22.300246+05:00",
+  "recording_type": "Fresh rendered demonstration of actual saved-input processing; not original midterm screen recording."
+}

@@ -1,0 +1,45 @@
+{
+  "prepared_date": "2026-11-23",
+  "status": "passed",
+  "source_files_hash_verified": 35,
+  "required_files_present": [
+    "README.md",
+    "README_mid_evaluation.md",
+    "code/requirements.txt",
+    "code/evaluation/desktop_demo.py",
+    "latency.md",
+    "demo_video.mp4",
+    "demo_link.md",
+    "AI_OPEN_SOURCE_DISCLOSURE.md",
+    "project_board.csv"
+  ],
+  "relative_markdown_links": "passed",
+  "private_asset_extension_scan": "passed",
+  "quality_checks": {
+    "date": "2026-11-23T23:37:04.284858+05:00",
+    "tests_run": 33,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "status": "passed",
+    "scope": "SG2 quality, geometry, recovery, storage and mock transport. No identification or Jetson execution."
+  },
+  "replay_counts_match_preserved_demo": true,
+  "accepted_image_tensor_pairs_verified": 29,
+  "videos": {
+    "public": {
+      "fully_decoded": true,
+      "actual_duration_seconds": 100.4,
+      "bytes": 487894
+    },
+    "private": {
+      "fully_decoded": true,
+      "actual_duration_seconds": 132.4,
+      "bytes": 929166
+    }
+  },
+  "github_uploaded": false,
+  "live_board_updated": false,
+  "email_sent": false,
+  "limitation": "Full imagery demo is private; public video is aggregate/text only. New replacement recording, not original midterm footage."
+}

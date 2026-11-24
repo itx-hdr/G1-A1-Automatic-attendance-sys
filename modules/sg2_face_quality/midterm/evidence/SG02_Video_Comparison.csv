@@ -1,0 +1,4 @@
+profile,sampled_frames,face_observations,accepted_or_basic_passed,rejected,mean_quality_function_ms_per_frame,mean_process_face_ms,scope
+Standard blur 80,180,6449,1364,5085,204.03569612600324,5.694902357370225,Single sampled Windows CPU run; repeated observations; decisions are not labeled accuracy.
+Blur 30 parameter alternative,180,6449,1364,5085,199.79107389485256,5.576429415579696,Single sampled Windows CPU run; repeated observations; decisions are not labeled accuracy.
+Basic gates and resize backup,180,6449,3323,3126,19.45757222452408,0.5430862149812893,Single sampled Windows CPU run; repeated observations; decisions are not labeled accuracy.

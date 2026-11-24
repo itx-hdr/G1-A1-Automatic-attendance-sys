@@ -1,0 +1,16 @@
+{
+  "public": {
+    "filename": "demo_video.mp4",
+    "duration_seconds": 100,
+    "bytes": 487894,
+    "sha256": "f9eba1b0846e475e055a6328e7772aa9c2e5e1b464cd85045635c405529a1109",
+    "width": 1280,
+    "height": 960,
+    "fps": 5,
+    "audio": "None; captioned",
+    "type": "Fresh rendered demonstration of actual processing results, not a desktop capture or original midterm recording."
+  },
+  "private_sha256": "7d5b00fd21bb0cff9df636bcb86cee39096103a36fc5be00e4d15d03c2830a23",
+  "private_duration_seconds": 132,
+  "privacy": "Full imagery version retained locally outside GitHub overlay."
+}

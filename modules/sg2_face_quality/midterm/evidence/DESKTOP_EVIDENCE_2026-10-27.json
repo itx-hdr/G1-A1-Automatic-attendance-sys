@@ -1,0 +1,67 @@
+{
+  "date": "2026-10-27T22:35:31.689094+05:00",
+  "run": "desktop-20261027-223514-600483",
+  "input_images": 11,
+  "face_observations": 43,
+  "totals": {
+    "standard": {
+      "accepted": 10,
+      "rejected": 33
+    },
+    "recovery": {
+      "accepted": 19,
+      "rejected": 24
+    },
+    "backup": {
+      "accepted": 24,
+      "rejected": 19
+    }
+  },
+  "accepted_tensor_pairs_verified": {
+    "standard": 10,
+    "recovery": 19
+  },
+  "controls_verified": 4,
+  "quality_tests": {
+    "date": "2026-10-27T22:33:51.058190+05:00",
+    "tests_run": 33,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "status": "passed",
+    "scope": "SG2 quality, geometry, recovery, storage and mock transport. No identification or Jetson execution."
+  },
+  "compatibility_checks": 13,
+  "reference_main_commit": "42da6149e46c3b6df822bf87c5d6d0ebc4431376",
+  "reference_archive_sha256": "0674616fd76e93582eef206475653df4bc1a899aec495b280a7288368d6ef986",
+  "standard_core_matches_reference": {
+    "quality.py": true,
+    "geometry.py": true,
+    "storage.py": true,
+    "protocol.py": true,
+    "config.py": true,
+    "landmarks.py": true,
+    "model.py": true,
+    "pipeline.py": true
+  },
+  "debugger_connected": true,
+  "previous_decisions_metrics_preserved": 43,
+  "previous_accepted_png_pairs_byte_identical": 29,
+  "environment": {
+    "python": "3.12.14",
+    "opencv": "4.12.0",
+    "numpy": "2.2.6",
+    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "scope": "Actual SG2 CPU processing of private saved inputs and supplied boxes. No identity inference, attendance or Jetson timing. Recovery has explicitly wider pose limits; backup is resize only.",
+  "source_sha256": {
+    "cases.example.json": "02162653840ca78f395bec22c6edc0277a449886ab5b9bde24ebf811172c951d",
+    "DESKTOP_DEMO.md": "db71ace21e2cd60702632727c5605848026e8fc3348be76b99b57ca35c7da74c",
+    "desktop_demo.py": "7e79e0f8d1016f739007ff371f6f7418f88eff1424ad12df89ef1df439b814be",
+    "JETSON_SETUP.txt": "cd99ce6627eb50ceb69a2ae140279aa1fb7f3ba18cd682ec0bd96fbf13294837",
+    "run_quality_checks.py": "2892b0e909109ae30b9a826d7b982c9a0f06dcef96ee38dcc122b5d0ab55c223",
+    "SG2_Desktop.code-workspace": "4d773fed37b858afd7d959037d749f3643a76400291b681a829674c8f3a5c21a",
+    "verify_team_compatibility.py": "a2a55c133c780e2bb592a1a6f7d88a3e9848da40b965cf35823638d174cca374"
+  }
+}

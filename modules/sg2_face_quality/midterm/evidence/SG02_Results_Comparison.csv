@@ -1,0 +1,4 @@
+date,approach,face_observations,accepted,rejected,mean_process_face_ms,scope
+2026-10-24,Standard blur 80,60,16,44,54.26044167640308,Single Windows CPU run; acceptance is not accuracy; basic backup omits pose/alignment.
+2026-10-24,Camera tolerant blur 30,60,19,41,45.78457999353608,Single Windows CPU run; acceptance is not accuracy; basic backup omits pose/alignment.
+2026-10-24,Backup basic gates and resize,60,53,7,2.542850010407468,Single Windows CPU run; acceptance is not accuracy; basic backup omits pose/alignment.
