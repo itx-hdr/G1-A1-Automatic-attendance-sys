@@ -1,3 +1,9 @@
+**Post-midterm submission (24 November 2026):** Muhammad Taha and Abdul Rehman,
+Group 1 / SG-02. Start with [midterm/README.md](midterm/README.md) for the frozen
+code/run commands, primary/backup choices, latency, verification and replacement
+demo. OpenAI **ChatGPT / Codex** assistance and open-source dependencies are
+disclosed in [midterm/AI_OPEN_SOURCE_DISCLOSURE.md](midterm/AI_OPEN_SOURCE_DISCLOSURE.md).
+
 # SG-2: face quality, alignment and preprocessing
 **Week 8 evaluation copy, 24 October 2026:** start with the root [README](../../README.md), current [results](../../documentation/CURRENT_RESULTS.md) and [evaluation guide](../../documentation/SG02_Week8_Evaluation_Guide.pdf). The new dataset runner is `evaluation/run_evaluation.py`; `scripts/verify.py` runs all 25 current tests with supplied student photos. Historical links and evidence below retain their original scope and may point to unavailable prior resources. Do not use the retired portrait fixture.
 
