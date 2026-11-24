@@ -1,9 +1,9 @@
 # Submission readiness - updated 24 November 2026
 
 Group 1 / SG-02 - Muhammad Taha and Abdul Rehman.
-Package/demo prepared 23 November. Source/evidence uploads are in progress on
-24 November through the authenticated in-chat browser. The existing SG02 card
-has been updated. Final publication status is recorded separately.
+Package/demo prepared 23 November. Code, evidence, requirements, README and demo
+were published on 24 November through the authenticated in-chat browser. The
+existing SG02 card was updated. The user reports sending the email on 24 November.
 
 | Requirement | Evidence | Remaining action |
 |---|---|---|
@@ -15,7 +15,7 @@ has been updated. Final publication status is recorded separately.
 | Demo video | demo_video.mp4 (aggregate/text); full imagery version attached privately | Evaluator acceptance of new replacement for unsaved original |
 | AI / source disclosure | README.md and AI_OPEN_SOURCE_DISCLOSURE.md | Member review |
 | Board ownership / status / blockers | [Live SG02 card](https://github.com/users/itx-hdr/projects/2?pane=issue&itemId=264696081) updated with both owners and evidence | Outstanding research/integration blockers remain open |
-| Subgroup email | Sincere late-submission draft prepared in Gmail | User reviews and presses Send; no automated send |
+| Subgroup email | Complete package and full demo attached in Gmail | User reported pressing Send on 24 November; no automated send |
 
 The advisory deadline was 17 November 2026. No submission, recording, hardware
 result or coordination acknowledgement is backdated. The original midterm video
