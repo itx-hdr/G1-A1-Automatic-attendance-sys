@@ -1,0 +1,10 @@
+Task,Owner,Status,Blockers,Evidence
+"SG02 source, primary/backup selection and run commands",Muhammad Taha; Abdul Rehman,Uploaded to sg2-face-quality,Member review,README.md; code/README.md
+Verify quality/geometry/recovery and contract behavior,Muhammad Taha; Abdul Rehman,Passed locally: 33 checks,,evidence/package_verification.json
+Share scoped CPU latency with SG01/SG03/SG06,Muhammad Taha; Abdul Rehman,Ready to share,Acknowledgement from neighboring subgroups pending,latency.md
+Fresh replacement demo for unsaved midterm recording,Muhammad Taha; Abdul Rehman,Ready locally,Evaluator acceptance of replacement for original video pending,demo_link.md
+Review AI/open-source disclosure,Muhammad Taha; Abdul Rehman,Ready for member review,,AI_OPEN_SOURCE_DISCLOSURE.md
+"Independent labels, camera calibration and paired SG03 impact",Muhammad Taha; Abdul Rehman,Blocked,"Representative labels, calibrated camera and actual SG03 comparison required",README.md
+Jetson installation and full-team runtime profiling,Muhammad Taha; Abdul Rehman,Blocked,SG06 target hardware/access and neighboring services required,latency.md
+Upload SG02 midterm package and update actual project board,Muhammad Taha; Abdul Rehman,Published; live SG02 card updated,,README.md
+Send subgroup demo email,Muhammad Taha; Abdul Rehman,Gmail draft ready; user sends,User review and Send,submission_private/EMAIL_DRAFT.txt (outside GitHub overlay)
