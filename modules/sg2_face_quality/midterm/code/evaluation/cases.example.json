@@ -1,0 +1,18 @@
+[
+  {
+    "id": "example",
+    "input": "Inputs/Examples/your_image.jpg",
+    "kind": "photo",
+    "faces": [
+      {
+        "bbox": [
+          10,
+          10,
+          100,
+          100
+        ],
+        "confidence": 1.0
+      }
+    ]
+  }
+]
