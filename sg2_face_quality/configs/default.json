@@ -1,7 +1,7 @@
 {
   "min_width": 32,
   "min_height": 32,
-  "min_blur_variance": 80.0,
+  "min_blur_variance": 30.0,
   "target_blur_variance": 300.0,
   "max_blur_side": 256,
   "min_mean_intensity": 45.0,

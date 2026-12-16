@@ -8,7 +8,7 @@ from pathlib import Path
 class QualityConfig:
     min_width: int = 32
     min_height: int = 32
-    min_blur_variance: float = 80.0
+    min_blur_variance: float = 30.0  # Lowered from 80 for laptop webcams (same as app camera_tolerant).
     target_blur_variance: float = 300.0
     max_blur_side: int = 256  # Downsample large ROIs only; 0 replays legacy pixel scale.
     min_mean_intensity: float = 45.0

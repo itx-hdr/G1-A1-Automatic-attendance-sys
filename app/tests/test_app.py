@@ -110,7 +110,7 @@ class ControllerTests(unittest.TestCase):
             self.assertEqual(spawn.call_args.args[1]['tracker'],'observation')
 
     def test_quality_profile_is_validated_frozen_and_persisted(self):
-        for profile,cutoff in (('standard',80.),('camera_tolerant',30.)):
+        for profile,cutoff in (('standard',30.),('camera_tolerant',30.)):
             with self.subTest(profile=profile),patch.object(self.controller,'spawn') as spawn:
                 self.controller.start(dict(self.request,quality_profile=profile))
                 config=spawn.call_args.args[1]
@@ -124,7 +124,7 @@ class ControllerTests(unittest.TestCase):
 
     def test_old_quality_config_remains_standard(self):
         from app.quality_profiles import resolve_quality
-        self.assertEqual(resolve_quality({}).min_blur_variance,80.)
+        self.assertEqual(resolve_quality({}).min_blur_variance,30.)
         with patch.object(self.controller,'spawn') as spawn:
             self.controller.start(self.request)
             self.assertEqual(spawn.call_args.args[1]['quality_profile'],'standard')
