@@ -1,21 +1,5 @@
 # Attendance system modules
 
-## Recognition fix — ArcFace R50 (16 Dec 2026)
-
-MobileFaceNet never matched the small classroom faces: its best cosine on CR-28 was
-0.637 against a 0.65 threshold, so every face was UNKNOWN. SG3 now also offers
-ArcFace ResNet-50 (`arcface_r50_w600k`, InsightFace buffalo_l; the weights download
-and are checksum-verified on first use). On the first five minutes of the busy CR-28
-excerpt it marked 17 of 20 enrolled students Present, 1 for review and 2 absent. See
-the 16 December R50 entry in [PROJECT_RECORD](PROJECT_RECORD.md).
-
-- **Attendance Studio:** new photo imports use R50, and the existing galleries keep
-  their recognizer. With the app stopped, `.venv\Scripts\python.exe integration\activate_r50_gallery.py resources\Class_dataset\pictures`
-  re-enrolls a folder with R50 and makes it the active gallery.
-- **Standalone video check:** `.venv\Scripts\python.exe integration\r50_attendance.py --video <video> --photos resources\Class_dataset\pictures --max-seconds 300 --fps 1`
-  writes `attendance.csv`, `evidence_sheet.jpg` (enrolment photo beside matched video
-  crops), `review.mp4` and `summary.json` under `integration\output\`.
-
 The complete project is on `main`; SG1–SG5 each have a module-only branch.
 See the [GitHub branch map and checkout guide](docs/GIT_BRANCHES.md). The
 repository's original instructions are preserved in
@@ -102,6 +86,25 @@ SG-1 already has SCRFD ONNX weights. Its [Jetson deployment checklist](sg1_face_
 The test starts **SG-1 → SG-2 → SG-3 → C++ SG-4** as four independent processes. It verifies every ordered frame, box, quality score and recognition skip. The demo database contains one explicitly named sample identity; it is not a real student database. The [SG-3 guide](sg3_face_recognition/README.md) covers standalone mocks/replay, reference enrollment, normal live startup and socket roles. The [integration report](sg3_face_recognition/docs/verification.md) covers 45 known-demo, 100 street and all 257 classroom frames with actual two-second artifact leases. [Fact-checked decisions](sg3_face_recognition/docs/decisions.md) and [SG-3 Jetson tasks](sg3_face_recognition/docs/JETSON_DEPLOYMENT_TODO.md) distinguish prototype checks from classroom accuracy and target GPU validation.
 
 SG-3 preserves rejected boxes with a null identity to keep tracking observations. Completed nonmatches use `UNKNOWN`. Model/preprocessing/database compatibility is enforced. One camera stream runs per chain; SG-3 and SG-4 default to 256 detections per frame. Tune their limits, SG-1's cap, recognition threshold and SG-4 vote thresholds together. SG-2's default tensor profile now matches the implemented SG-3 baseline.
+
+### ArcFace R50 recognizer
+
+New photo imports in Attendance Studio use ArcFace R50; existing galleries keep
+their recognizer. To re-enroll a photo folder with R50 and make it the active
+gallery, stop the app and run:
+
+```powershell
+.\.venv\Scripts\python.exe integration\activate_r50_gallery.py resources\Class_dataset\pictures
+```
+
+To check a video without the app:
+
+```powershell
+.\.venv\Scripts\python.exe integration\r50_attendance.py --video <video> --photos resources\Class_dataset\pictures --max-seconds 300 --fps 1
+```
+
+This writes `attendance.csv`, `evidence_sheet.jpg`, `review.mp4` and `summary.json`
+under `integration\output\`. Test results are in the [project record](PROJECT_RECORD.md).
 
 ## Run SG-4
 
