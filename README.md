@@ -27,7 +27,11 @@ repository's original instructions are preserved in
 |---|---|
 | Complete end-to-end demo video | [deliverables/End_to_End_Demo_Video_FINAL.mp4](deliverables/End_to_End_Demo_Video_FINAL.mp4) |
 | System Engineering Document | [deliverables/System_Engineering_Document_FINAL.docx](deliverables/System_Engineering_Document_FINAL.docx) |
+| SG-1 demo video | [sg1_face_detection/midterm/SG1_Demo_Video_FINAL.mp4](sg1_face_detection/midterm/SG1_Demo_Video_FINAL.mp4) |
+| SG-2 demo video | [sg2_face_quality/midterm/SG2_Demo_Video_FINAL.mp4](sg2_face_quality/midterm/SG2_Demo_Video_FINAL.mp4) |
+| SG-3 demo video | [sg3_face_recognition/midterm/SG3_Demo_Video_FINAL.mp4](sg3_face_recognition/midterm/SG3_Demo_Video_FINAL.mp4) |
 | SG-4 demo video | [sg4_tracking/midterm/SG4_Demo_Video_FINAL.mp4](sg4_tracking/midterm/SG4_Demo_Video_FINAL.mp4) |
+| SG-5 demo video | [sg5_attendance/midterm/SG5_Demo_Video_Simulated_FINAL.mp4](sg5_attendance/midterm/SG5_Demo_Video_Simulated_FINAL.mp4) |
 | SG-6 demo video | [sg6_jetson_deployment/midterm/SG-6.mp4](sg6_jetson_deployment/midterm/SG-6.mp4) |
 
 The implementation is divided into named modules. Each module owns its code, schema, tools, tests, documentation, and generated output.
@@ -51,7 +55,7 @@ The latest [four-module deployment audit](integration/deployment_readiness.md) p
 | **SG-3** | [sg3_face_recognition](sg3_face_recognition/README.md) | Enrollment matching, unknown rejection and unchanged metadata → SG-4 | Isolated MobileFaceNet baseline, SQLite enrollment, mock/replay and open-set reports; four-module integration tested |
 | **SG-4** | [sg4_tracking](sg4_tracking/README.md) | Recognition observations → persistent tracks and confirmed identities | C++ tracking/identity module implemented |
 | **SG-5** | [sg5_attendance](https://github.com/itx-hdr/G1-A1-Automatic-attendance-sys/tree/main/sg5_attendance) | Confirmed track observations → temporal attendance and evidence | CPU-only, SQLite/CSV, independent mock/replay/ZMQ and five-stage UI verified |
-| SG-6 | Reserved | Jetson integration and deployment | Hardware verification pending |
+| **SG-6** | [sg6_jetson_deployment](sg6_jetson_deployment/midterm/README.md) | Jetson integration and deployment | Attendance Studio demo recorded on the Jetson; see the demo video |
 
 SG-1 publishes to SG-2 on port **5501** by default. SG-2 publishes normalized-face descriptors to SG-3 on **5502**. SG-4 receives SG-3 observations on **5555** and publishes to SG-5 on **5556**. SG-1 detector confidence cannot replace SG-2 quality or SG-3 similarity; those are separate signals and contracts.
 
